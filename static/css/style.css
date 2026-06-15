@@ -113,10 +113,11 @@ img {
 }
 
 .navbar-logo {
-  height: 40px;
+  height: 56px;
   width: auto;
-  margin-right: 10px;
+  margin-right: 0;
   vertical-align: middle;
+  transition: height 0.3s;
 }
 
 .navbar-brand-text {
@@ -125,10 +126,7 @@ img {
 
 @media (max-width: 768px) {
   .navbar-logo {
-    height: 32px;
-  }
-  .navbar-viona .navbar-brand {
-    font-size: 1.2rem;
+    height: 42px;
   }
 }
 
