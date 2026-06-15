@@ -1,0 +1,184 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 style="font-family: var(--font-serif);">Site Ayarları</h2>
+    <p class="text-secondary mb-0">Otel bilgilerini, iletişim detaylarını ve site içeriğini yönetin.</p>
+  </div>
+</div>
+
+{% if success %}
+<div class="alert alert-success d-flex align-items-center gap-2 alert-dismissible fade show" role="alert">
+  <i class="bi bi-check-circle"></i> {{ success }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+</div>
+{% endif %}
+
+<form method="POST" action="/admin/ayarlar" class="needs-validation" novalidate>
+
+  <!-- Genel Bilgiler -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-building text-accent me-2"></i> Genel Bilgiler
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="site-hotel-name" class="form-label">Otel Adı</label>
+        <input type="text" id="site-hotel-name" name="hotel_name" class="form-control"
+               value="{{ site.hotel_name | default('Viona Hotel & Spa') }}" required>
+      </div>
+      <div class="col-md-6">
+        <label for="site-tagline" class="form-label">Slogan</label>
+        <input type="text" id="site-tagline" name="tagline" class="form-control"
+               value="{{ site.tagline | default('Ege\'nin Kalbinde Huzur') }}">
+      </div>
+      <div class="col-12">
+        <label for="site-about" class="form-label">Footer Hakkımızda Kısa Metin</label>
+        <textarea id="site-about" name="footer_about" class="form-control" rows="2">{{ site.footer_about | default('Ege\'nin eşsiz doğasında, sıcak butik otel deneyimi. Her detayda konfor ve zarafet.') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- İletişim Bilgileri -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-telephone text-accent me-2"></i> İletişim Bilgileri
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="site-phone" class="form-label">Telefon</label>
+        <input type="tel" id="site-phone" name="phone" class="form-control"
+               value="{{ site.phone | default('+90 555 123 45 67') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-email" class="form-label">E-Posta</label>
+        <input type="email" id="site-email" name="email" class="form-control"
+               value="{{ site.email | default('info@vionahotel.com') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-whatsapp" class="form-label">WhatsApp Numarası</label>
+        <input type="text" id="site-whatsapp" name="whatsapp" class="form-control"
+               value="{{ site.whatsapp | default('905551234567') }}" placeholder="Ülke kodu ile: 905551234567">
+      </div>
+      <div class="col-md-6">
+        <label for="site-address" class="form-label">Adres</label>
+        <input type="text" id="site-address" name="address" class="form-control"
+               value="{{ site.address | default('Sahil Caddesi No:42, Ege Bölgesi, Türkiye') }}">
+      </div>
+    </div>
+  </div>
+
+  <!-- Sosyal Medya -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-share text-accent me-2"></i> Sosyal Medya
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label for="site-instagram" class="form-label">Instagram URL</label>
+        <input type="url" id="site-instagram" name="instagram" class="form-control"
+               value="{{ site.instagram | default('') }}" placeholder="https://instagram.com/...">
+      </div>
+      <div class="col-md-4">
+        <label for="site-facebook" class="form-label">Facebook URL</label>
+        <input type="url" id="site-facebook" name="facebook" class="form-control"
+               value="{{ site.facebook | default('') }}" placeholder="https://facebook.com/...">
+      </div>
+      <div class="col-md-4">
+        <label for="site-twitter" class="form-label">X (Twitter) URL</label>
+        <input type="url" id="site-twitter" name="twitter" class="form-control"
+               value="{{ site.twitter | default('') }}" placeholder="https://x.com/...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero / Ana Sayfa -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-image text-accent me-2"></i> Ana Sayfa Hero
+    </h5>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="site-hero-title" class="form-label">Hero Başlık (1. Slide)</label>
+        <input type="text" id="site-hero-title" name="hero_title" class="form-control"
+               value="{{ site.hero_title | default('Viona Hotel & Spa') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-hero-subtitle" class="form-label">Hero Alt Başlık (1. Slide)</label>
+        <input type="text" id="site-hero-subtitle" name="hero_subtitle" class="form-control"
+               value="{{ site.hero_subtitle | default('Ege\'nin Kalbinde Huzur') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-hero-title-2" class="form-label">Hero Başlık (2. Slide)</label>
+        <input type="text" id="site-hero-title-2" name="hero_title_2" class="form-control"
+               value="{{ site.hero_title_2 | default('Unutulmaz Anlar') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-hero-subtitle-2" class="form-label">Hero Alt Başlık (2. Slide)</label>
+        <input type="text" id="site-hero-subtitle-2" name="hero_subtitle_2" class="form-control"
+               value="{{ site.hero_subtitle_2 | default('Size Özel Butik Deneyim') }}">
+      </div>
+    </div>
+  </div>
+
+  <!-- Felsefe Bölümü -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-heart text-accent me-2"></i> Felsefe / Hakkımızda
+    </h5>
+    <div class="row g-3">
+      <div class="col-12">
+        <label for="site-philosophy-quote" class="form-label">Felsefe Alıntısı</label>
+        <input type="text" id="site-philosophy-quote" name="philosophy_quote" class="form-control"
+               value="{{ site.philosophy_quote | default('Misafirperverlik bizim için bir sanattır.') }}">
+      </div>
+      <div class="col-12">
+        <label for="site-philosophy-text" class="form-label">Felsefe Metni 1</label>
+        <textarea id="site-philosophy-text" name="philosophy_text" class="form-control" rows="3">{{ site.philosophy_text | default('Viona Hotel & Spa, Ege\'nin büyüleyici atmosferinde...') }}</textarea>
+      </div>
+      <div class="col-12">
+        <label for="site-philosophy-text-2" class="form-label">Felsefe Metni 2</label>
+        <textarea id="site-philosophy-text-2" name="philosophy_text_2" class="form-control" rows="3">{{ site.philosophy_text_2 | default('Doğayla uyumlu mimarimiz...') }}</textarea>
+      </div>
+      <div class="col-12">
+        <label for="site-philosophy-text-3" class="form-label">Felsefe Metni 3</label>
+        <textarea id="site-philosophy-text-3" name="philosophy_text_3" class="form-control" rows="3">{{ site.philosophy_text_3 | default('Viona\'da her sabah Ege güneşiyle uyanır...') }}</textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO / Meta -->
+  <div class="form-admin mb-4">
+    <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+      <i class="bi bi-search text-accent me-2"></i> SEO / Meta
+    </h5>
+    <div class="row g-3">
+      <div class="col-12">
+        <label for="site-meta-desc" class="form-label">Meta Açıklama</label>
+        <textarea id="site-meta-desc" name="meta_description" class="form-control" rows="2"
+                  placeholder="160 karakter önerilir">{{ site.meta_description | default('Viona Hotel & Spa — Ege\'nin kalbinde butik konaklama deneyimi.') }}</textarea>
+      </div>
+      <div class="col-md-6">
+        <label for="site-og-title" class="form-label">OG Başlık</label>
+        <input type="text" id="site-og-title" name="og_title" class="form-control"
+               value="{{ site.og_title | default('Viona Hotel & Spa') }}">
+      </div>
+      <div class="col-md-6">
+        <label for="site-google-maps" class="form-label">Google Maps Embed URL</label>
+        <input type="text" id="site-google-maps" name="maps_embed" class="form-control"
+               value="{{ site.maps_embed | default('') }}" placeholder="Google Maps'ten embed kodu alın">
+      </div>
+    </div>
+  </div>
+
+  <!-- Kaydet -->
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-accent">
+      <i class="bi bi-check-circle"></i> Ayarları Kaydet
+    </button>
+    <button type="reset" class="btn btn-outline-secondary">Sıfırla</button>
+  </div>
+</form>
+
+{% endblock %}

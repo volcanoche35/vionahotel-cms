@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}İletişim — {{ site.hotel_name | default('Viona Hotel & Spa') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== SAYFA BAŞLIĞI ===== -->
+<section class="page-section" style="padding-bottom: 2rem;">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Bize Ulaşın</p>
+      <h2>{{ site.contact_title | default('İletişim') }}</h2>
+      <div class="section-line"></div>
+      <p class="mt-3 text-secondary">{{ site.contact_desc | default('Sorularınız için bizimle iletişime geçmekten çekinmeyin. Size yardımcı olmaktan mutluluk duyarız.') }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== İLETİŞİM BİLGİLERİ + FORM + HARİTA ===== -->
+<section class="page-section" style="padding-top: 0;">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Sol: İletişim Bilgileri -->
+      <div class="col-lg-4">
+        <div class="contact-card mb-4">
+          <div class="contact-icon">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <h4>Adres</h4>
+          <p>{{ site.address | default('Sahil Caddesi No:42, Ege Bölgesi, Türkiye') }}</p>
+        </div>
+        <div class="contact-card mb-4">
+          <div class="contact-icon">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <h4>Telefon</h4>
+          <p>
+            <a href="tel:{{ site.phone | default('+905551234567') }}" class="fw-bold">{{ site.phone | default('+90 555 123 45 67') }}</a><br>
+            <small class="text-muted">7/24 Rezervasyon Hattı</small>
+          </p>
+        </div>
+        <div class="contact-card mb-4">
+          <div class="contact-icon">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <h4>E-Posta</h4>
+          <p>
+            <a href="mailto:{{ site.email | default('info@vionahotel.com') }}">{{ site.email | default('info@vionahotel.com') }}</a><br>
+            <small class="text-muted">En kısa sürede dönüş sağlanır</small>
+          </p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">
+            <i class="bi bi-clock"></i>
+          </div>
+          <h4>Çalışma Saatleri</h4>
+          <p>
+            <strong>Resepsiyon:</strong> 7/24 Açık<br>
+            <strong>Spa:</strong> 09:00 – 21:00<br>
+            <strong>Restoran:</strong> 07:00 – 23:00
+          </p>
+        </div>
+      </div>
+
+      <!-- Sağ: Form -->
+      <div class="col-lg-8">
+        <div class="contact-form-card">
+          <h3 class="mb-4" style="font-family: var(--font-serif);">Bize Yazın</h3>
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="contactName" class="form-label">Adınız Soyadınız <span class="text-accent">*</span></label>
+                <input type="text" id="contactName" class="form-control" placeholder="Adınız" required>
+                <div class="invalid-feedback">Lütfen adınızı giriniz.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="contactEmail" class="form-label">E-Posta <span class="text-accent">*</span></label>
+                <input type="email" id="contactEmail" class="form-control" placeholder="ornek@mail.com" required>
+                <div class="invalid-feedback">Geçerli bir e-posta adresi giriniz.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="contactPhone" class="form-label">Telefon</label>
+                <input type="tel" id="contactPhone" class="form-control" placeholder="05XX XXX XX XX">
+              </div>
+              <div class="col-md-6">
+                <label for="contactSubject" class="form-label">Konu <span class="text-accent">*</span></label>
+                <select id="contactSubject" class="form-select" required>
+                  <option value="" selected disabled>Seçiniz</option>
+                  <option value="Rezervasyon">Rezervasyon</option>
+                  <option value="Bilgi">Genel Bilgi</option>
+                  <option value="Spa">Spa & Wellness</option>
+                  <option value="Etkinlik">Etkinlik / Organizasyon</option>
+                  <option value="Diger">Diğer</option>
+                </select>
+                <div class="invalid-feedback">Lütfen bir konu seçiniz.</div>
+              </div>
+              <div class="col-12">
+                <label for="contactMessage" class="form-label">Mesajınız <span class="text-accent">*</span></label>
+                <textarea id="contactMessage" class="form-control" rows="5" placeholder="Mesajınızı buraya yazın..." required minlength="10"></textarea>
+                <div class="invalid-feedback">Mesajınız en az 10 karakter olmalıdır.</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="contactKVKK" required>
+                  <label class="form-check-label small text-secondary" for="contactKVKK">
+                    <a href="/kvkk" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin işlenmesini kabul ediyorum.
+                  </label>
+                  <div class="invalid-feedback">Devam etmek için kabul etmelisiniz.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-accent">
+                  <i class="bi bi-send"></i> Gönder
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== GOOGLE MAPS ===== -->
+    <div class="map-wrapper mt-5">
+      <iframe
+        src="{{ site.maps_embed | default('https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3128.62345678901!2d27.123456!3d38.654321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDM5JzE1LjYiTiAyN8KwMDcnMjQuNCJF!5e0!3m2!1str!2str!4v1600000000000') }}"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Viona Hotel & Spa Konum">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

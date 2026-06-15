@@ -1,0 +1,127 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 style="font-family: var(--font-serif);">Mesajlar</h2>
+    <p class="text-secondary mb-0">İletişim formundan gelen tüm mesajlar.</p>
+  </div>
+  {% if mesajlar | default([]) %}
+  <div>
+    <span class="text-secondary small me-2">
+      {{ mesajlar | selectattr('read', 'equalto', false) | list | length }} okunmamış
+    </span>
+    <button class="btn btn-accent-outline btn-sm" onclick="alert('Tümü okundu olarak işaretlendi.')">
+      <i class="bi bi-check-all"></i> Tümünü Okundu İşaretle
+    </button>
+  </div>
+  {% endif %}
+</div>
+
+<div class="form-admin">
+  {% if mesajlar | default([]) %}
+  <div class="table-responsive">
+    <table class="table-admin table mb-0">
+      <thead>
+        <tr>
+          <th style="width: 50px;"></th>
+          <th>Gönderen</th>
+          <th>E-Posta</th>
+          <th>Konu</th>
+          <th>Mesaj</th>
+          <th>Tarih</th>
+          <th style="width: 100px;">İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mesaj in mesajlar %}
+        <tr class="{{ 'fw-bold' if not mesaj.read }}">
+          <td>
+            {% if not mesaj.read %}
+            <span class="badge rounded-pill" style="background: var(--accent); width: 8px; height: 8px; display: inline-block; padding: 0;"></span>
+            {% endif %}
+          </td>
+          <td>
+            {{ mesaj.name }}<br>
+            <small class="text-muted">{{ mesaj.phone | default('') }}</small>
+          </td>
+          <td>
+            <a href="mailto:{{ mesaj.email }}">{{ mesaj.email }}</a>
+          </td>
+          <td>{{ mesaj.subject }}</td>
+          <td>
+            <span class="d-inline-block text-truncate" style="max-width: 250px;" title="{{ mesaj.message }}">
+              {{ mesaj.message }}
+            </span>
+          </td>
+          <td><small class="text-muted">{{ mesaj.created_at | default('Bugün') }}</small></td>
+          <td>
+            <div class="d-flex gap-1">
+              <button class="btn btn-sm btn-outline-secondary" title="Mesajı Görüntüle"
+                      data-bs-toggle="modal" data-bs-target="#mesajModal{{ mesaj.id }}">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger btn-delete-confirm"
+                      data-confirm="Bu mesajı silmek istediğinize emin misiniz?"
+                      title="Sil">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+
+            <!-- Mesaj Detay Modal -->
+            <div class="modal fade" id="mesajModal{{ mesaj.id }}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content" style="border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                  <div class="modal-header border-0">
+                    <h5 class="modal-title" style="font-family: var(--font-serif);">Mesaj Detayı</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                  </div>
+                  <div class="modal-body">
+                    <div class="mb-3">
+                      <small class="text-muted d-block">Gönderen</small>
+                      <strong>{{ mesaj.name }}</strong>
+                    </div>
+                    <div class="mb-3">
+                      <small class="text-muted d-block">E-Posta</small>
+                      <a href="mailto:{{ mesaj.email }}">{{ mesaj.email }}</a>
+                    </div>
+                    {% if mesaj.phone %}
+                    <div class="mb-3">
+                      <small class="text-muted d-block">Telefon</small>
+                      <a href="tel:{{ mesaj.phone }}">{{ mesaj.phone }}</a>
+                    </div>
+                    {% endif %}
+                    <div class="mb-3">
+                      <small class="text-muted d-block">Konu</small>
+                      <strong>{{ mesaj.subject }}</strong>
+                    </div>
+                    <div>
+                      <small class="text-muted d-block">Mesaj</small>
+                      <p class="mt-1 mb-0" style="line-height: 1.8;">{{ mesaj.message }}</p>
+                    </div>
+                  </div>
+                  <div class="modal-footer border-0">
+                    <a href="mailto:{{ mesaj.email }}" class="btn btn-accent">
+                      <i class="bi bi-reply"></i> Yanıtla
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Kapat</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-envelope-open" style="font-size: 4rem; color: var(--detail);"></i>
+    <h4 class="mt-3">Henüz mesaj yok</h4>
+    <p class="text-secondary mb-0">İletişim formundan gelen mesajlar burada listelenecek.</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

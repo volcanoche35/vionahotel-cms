@@ -1,0 +1,136 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+
+{% set is_edit = oda is defined and oda.id is defined %}
+{% set oda = oda | default({}) %}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+  <a href="/admin/odalar" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+  <div>
+    <h2 style="font-family: var(--font-serif);">{{ 'Oda Düzenle' if is_edit else 'Yeni Oda Ekle' }}</h2>
+    <p class="text-secondary mb-0">{{ oda.name if is_edit else 'Oda bilgilerini giriniz.' }}</p>
+  </div>
+</div>
+
+<form method="POST" action="{{ '/admin/odalar/duzenle/' + (oda.id | string) if is_edit else '/admin/odalar/ekle' }}"
+      enctype="multipart/form-data" class="form-admin needs-validation" novalidate>
+
+  <div class="row g-4">
+    <!-- Sol Kolon -->
+    <div class="col-lg-8">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label for="oda-name" class="form-label">Oda Adı <span class="text-accent">*</span></label>
+          <input type="text" id="oda-name" name="name" class="form-control"
+                 value="{{ oda.name | default('') }}" placeholder="Örn: Deluxe Oda" required>
+          <div class="invalid-feedback">Oda adı zorunludur.</div>
+        </div>
+        <div class="col-md-4">
+          <label for="oda-slug" class="form-label">Slug <span class="text-accent">*</span></label>
+          <input type="text" id="oda-slug" name="slug" class="form-control"
+                 value="{{ oda.slug | default('') }}" placeholder="deluxe-oda" required>
+          <div class="invalid-feedback">Slug zorunludur.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="oda-category" class="form-label">Kategori <span class="text-accent">*</span></label>
+          <select id="oda-category" name="category" class="form-select" required>
+            <option value="" disabled {{ 'selected' if not oda.category }}>Seçiniz</option>
+            <option value="Standart" {{ 'selected' if oda.category == 'Standart' }}>Standart</option>
+            <option value="Deluxe" {{ 'selected' if oda.category == 'Deluxe' }}>Deluxe</option>
+            <option value="Suit" {{ 'selected' if oda.category == 'Suit' }}>Suit</option>
+            <option value="Spa" {{ 'selected' if oda.category == 'Spa' }}>Spa</option>
+          </select>
+          <div class="invalid-feedback">Kategori seçiniz.</div>
+        </div>
+        <div class="col-md-3">
+          <label for="oda-capacity" class="form-label">Kapasite</label>
+          <input type="number" id="oda-capacity" name="capacity" class="form-control"
+                 value="{{ oda.capacity | default(2) }}" min="1" max="10">
+        </div>
+        <div class="col-md-3">
+          <label for="oda-size" class="form-label">Alan</label>
+          <input type="text" id="oda-size" name="size" class="form-control"
+                 value="{{ oda.size | default('30 m²') }}" placeholder="Örn: 35 m²">
+        </div>
+        <div class="col-md-4">
+          <label for="oda-bed" class="form-label">Yatak Tipi</label>
+          <select id="oda-bed" name="bed_type" class="form-select">
+            <option value="" {{ 'selected' if not oda.bed_type }}>Seçiniz</option>
+            <option value="Tek Kişilik" {{ 'selected' if oda.bed_type == 'Tek Kişilik' }}>Tek Kişilik</option>
+            <option value="Çift Kişilik" {{ 'selected' if oda.bed_type == 'Çift Kişilik' }}>Çift Kişilik</option>
+            <option value="King Size" {{ 'selected' if oda.bed_type == 'King Size' }}>King Size</option>
+            <option value="İkiz Yatak" {{ 'selected' if oda.bed_type == 'İkiz Yatak' }}>İkiz Yatak</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="oda-price" class="form-label">Gecelik Fiyat (₺)</label>
+          <input type="number" id="oda-price" name="price" class="form-control"
+                 value="{{ oda.price | default('') }}" placeholder="Örn: 4000" min="0" step="100">
+        </div>
+        <div class="col-md-4">
+          <label for="oda-status" class="form-label">Durum</label>
+          <select id="oda-status" name="active" class="form-select">
+            <option value="1" {{ 'selected' if oda.active | default(true) }}>Aktif</option>
+            <option value="0" {{ 'selected' if oda.active == false }}>Pasif</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label for="oda-desc" class="form-label">Açıklama</label>
+          <textarea id="oda-desc" name="description" class="form-control" rows="5"
+                    placeholder="Oda hakkında detaylı açıklama...">{{ oda.description | default('') }}</textarea>
+        </div>
+        <div class="col-12">
+          <label for="oda-amenities" class="form-label">Olanaklar (virgülle ayırın)</label>
+          <input type="text" id="oda-amenities" name="amenities" class="form-control"
+                 value="{{ oda.amenities | join(', ') if oda.amenities is iterable and oda.amenities is not string else oda.amenities | default('') }}"
+                 placeholder="Wi-Fi, Klima, Minibar, TV, Balkon...">
+        </div>
+      </div>
+    </div>
+
+    <!-- Sağ Kolon: Resim -->
+    <div class="col-lg-4">
+      <div class="mb-3">
+        <label for="oda-resim" class="form-label">Ana Görsel</label>
+        <input type="file" id="oda-resim" name="main_image" class="form-control" accept="image/*">
+        <small class="text-muted">Önerilen: 1200×900 piksel, max 5MB</small>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Önizleme</label>
+        <div style="border-radius: var(--radius); overflow: hidden; background: var(--bg); border: 1px dashed var(--border); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;">
+          <img id="resim-onizleme"
+               src="{{ oda.image | default('') }}"
+               alt="Önizleme"
+               style="max-width: 100%; max-height: 100%; object-fit: contain; {{ 'display: none;' if not oda.image }}">
+          <span id="onizleme-placeholder" class="text-muted" style="{{ 'display: none;' if oda.image }}">
+            <i class="bi bi-image" style="font-size: 3rem;"></i><br>Görsel seçilmedi
+          </span>
+        </div>
+      </div>
+
+      <!-- Ek galeri -->
+      <div class="mb-3">
+        <label for="oda-gallery" class="form-label">Galeri Görselleri (çoklu)</label>
+        <input type="file" id="oda-gallery" name="gallery" class="form-control" accept="image/*" multiple>
+        <small class="text-muted">En fazla 6 görsel</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4 pt-3 border-top">
+    <button type="submit" class="btn btn-accent">
+      <i class="bi bi-check-circle"></i> {{ 'Güncelle' if is_edit else 'Oda Ekle' }}
+    </button>
+    <a href="/admin/odalar" class="btn btn-outline-secondary">İptal</a>
+    {% if is_edit %}
+    <button type="button" class="btn btn-outline-danger ms-auto btn-delete-confirm"
+            data-confirm="Bu odayı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.">
+      <i class="bi bi-trash"></i> Sil
+    </button>
+    {% endif %}
+  </div>
+</form>
+
+{% endblock %}

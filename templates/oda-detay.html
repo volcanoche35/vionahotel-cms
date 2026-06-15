@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}{{ oda.name }} — {{ site.hotel_name | default('Viona Hotel & Spa') }}{% endblock %}
+
+{% block content %}
+
+{% set oda = oda | default({
+  'name': 'Deluxe Oda',
+  'category': 'Deluxe',
+  'slug': 'deluxe-oda',
+  'description': 'Geniş ve aydınlık yapısıyla konforu en üst seviyede sunan Deluxe Odamız, özel balkonu ve modern olanaklarıyla unutulmaz bir konaklama vadediyor.',
+  'price': 4000,
+  'capacity': 2,
+  'size': '35 m²',
+  'bed_type': 'King Size Yatak',
+  'main_image': '/static/photo/viona-sunset-reception.jpg',
+  'gallery': [
+    '/static/photo/viona-sunset-reception.jpg',
+    '/static/photo/viona-hero.jpg',
+    '/static/photo/about-lobby-1.jpg',
+    '/static/photo/about-view-1.jpg'
+  ],
+  'amenities': ['Wi-Fi', 'Klima', 'Minibar', 'TV', 'Balkon', 'Oda Servisi', 'Saç Kurutma Makinesi', 'Kasa', 'Bornoz & Terlik', 'Kahve/Çay Seti']
+}) %}
+
+<!-- ===== ODA DETAY ===== -->
+<section class="page-section">
+  <div class="container">
+    <!-- Geri linki -->
+    <a href="/odalar" class="d-inline-flex align-items-center gap-2 mb-4 text-secondary" style="font-weight: 500;">
+      <i class="bi bi-arrow-left"></i> Tüm Odalara Dön
+    </a>
+
+    <div class="row g-4">
+      <!-- Sol: Ana Görsel + Galeri -->
+      <div class="col-lg-7">
+        <div class="main-gallery-image">
+          <img id="mainGalleryImage" src="{{ oda.main_image }}" alt="{{ oda.name }}">
+        </div>
+        {% if oda.gallery %}
+        <div class="row g-2 mt-2">
+          {% for img in oda.gallery[:4] %}
+          <div class="col-3">
+            <div class="gallery-thumb {% if loop.first %}active{% endif %}" data-img-src="{{ img }}">
+              <img src="{{ img }}" alt="{{ oda.name }} - Görsel {{ loop.index }}" loading="lazy">
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Sağ: Bilgi & Rezervasyon -->
+      <div class="col-lg-5">
+        <p class="room-category mb-1">{{ oda.category }}</p>
+        <h1 class="mb-3" style="font-family: var(--font-serif); font-size: 2.2rem;">{{ oda.name }}</h1>
+        <p class="text-secondary mb-4" style="font-size: 1.05rem; line-height: 1.8;">{{ oda.description }}</p>
+
+        <!-- Özellikler -->
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-people text-accent" style="font-size: 1.2rem;"></i>
+              <div>
+                <small class="text-muted d-block">Kapasite</small>
+                <strong>{{ oda.capacity }} Kişi</strong>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-arrows-fullscreen text-accent" style="font-size: 1.2rem;"></i>
+              <div>
+                <small class="text-muted d-block">Alan</small>
+                <strong>{{ oda.size }}</strong>
+              </div>
+            </div>
+          </div>
+          {% if oda.bed_type %}
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-moon text-accent" style="font-size: 1.2rem;"></i>
+              <div>
+                <small class="text-muted d-block">Yatak</small>
+                <strong>{{ oda.bed_type }}</strong>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Olanaklar -->
+        {% if oda.amenities %}
+        <h5 class="mb-3" style="font-family: var(--font-serif);">Olanaklar</h5>
+        <div class="mb-4">
+          {% for amenity in oda.amenities %}
+          <span class="amenity-badge"><i class="bi bi-check-circle"></i> {{ amenity }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Fiyat & Rezervasyon Formu -->
+        <div class="contact-form-card mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <span class="text-muted small">Gecelik fiyat</span>
+              <div class="room-price mb-0" id="roomPrice" data-price="{{ oda.price }}">
+                ₺{{ '{:,.0f}'.format(oda.price) }}
+              </div>
+            </div>
+            <div class="total-price-wrapper d-none text-end">
+              <span class="text-muted small">Toplam</span>
+              <div class="room-price mb-0" id="totalPrice">₺0</div>
+            </div>
+          </div>
+
+          <form id="bookingForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-6">
+                <label for="bookingCheckin" class="form-label">Giriş Tarihi</label>
+                <input type="date" id="bookingCheckin" class="form-control" required>
+              </div>
+              <div class="col-6">
+                <label for="bookingCheckout" class="form-label">Çıkış Tarihi</label>
+                <input type="date" id="bookingCheckout" class="form-control" required>
+              </div>
+              <div class="col-6">
+                <label for="bookingGuests" class="form-label">Yetişkin</label>
+                <select id="bookingGuests" class="form-select" required>
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="bookingChildren" class="form-label">Çocuk</label>
+                <select id="bookingChildren" class="form-select">
+                  <option value="0" selected>0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-accent w-100">
+                  <i class="bi bi-calendar-check"></i> Rezervasyon Yap
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DİĞER ODALAR ===== -->
+{% if diger_odalar %}
+<section class="page-section section-bg-surface">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Keşfedin</p>
+      <h2>Diğer Odalar</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="row g-4 stagger">
+      {% for other in diger_odalar[:3] %}
+      <div class="col-lg-4 col-md-6 fade-in-up">
+        <div class="card-room" onclick="window.location.href='/oda/{{ other.slug }}'">
+          <div class="card-img-wrapper">
+            <img src="{{ other.image }}" alt="{{ other.name }}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="room-category">{{ other.category }}</p>
+            <h3 class="room-name">{{ other.name }}</h3>
+            <div class="room-price">₺{{ '{:,.0f}'.format(other.price) }} <small>/ gece</small></div>
+            <a href="/oda/{{ other.slug }}" class="btn btn-accent-outline w-100">İncele</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

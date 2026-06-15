@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}{{ site.hotel_name | default('Viona Hotel & Spa') }} — Ana Sayfa{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SLIDER ===== -->
+<section class="hero-slider">
+  <div class="hero-slide active" style="background-image: url('/static/photo/viona-hero.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="fade-in-up">{{ site.hero_title | default('Viona Hotel & Spa') }}</h1>
+      <p class="hero-subtitle fade-in-up">{{ site.hero_subtitle | default('Ege\'nin Kalbinde Huzur') }}</p>
+      <a href="/odalar" class="btn btn-white fade-in-up">Odaları Keşfedin</a>
+    </div>
+  </div>
+  <div class="hero-slide" style="background-image: url('/static/photo/viona-sunset-reception.jpg');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>{{ site.hero_title_2 | default('Unutulmaz Anlar') }}</h1>
+      <p class="hero-subtitle">{{ site.hero_subtitle_2 | default('Size Özel Butik Deneyim') }}</p>
+      <a href="/felsefemiz" class="btn btn-white">Hikayemiz</a>
+    </div>
+  </div>
+  <div class="hero-dots">
+    <button class="hero-dot active" aria-label="1. görsel"></button>
+    <button class="hero-dot" aria-label="2. görsel"></button>
+  </div>
+</section>
+
+<!-- ===== MÜSAİTLİK SORGULAMA ===== -->
+<section class="page-section" style="padding-top: 0;">
+  <div class="container">
+    <div class="availability-card stagger">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-3 col-md-6 fade-in-up">
+          <label for="checkin" class="form-label">Giriş Tarihi</label>
+          <input type="date" id="checkin" class="form-control" required>
+        </div>
+        <div class="col-lg-3 col-md-6 fade-in-up">
+          <label for="checkout" class="form-label">Çıkış Tarihi</label>
+          <input type="date" id="checkout" class="form-control" required>
+        </div>
+        <div class="col-lg-2 col-md-4 fade-in-up">
+          <label for="guests" class="form-label">Yetişkin</label>
+          <select id="guests" class="form-select">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-4 fade-in-up">
+          <label for="children" class="form-label">Çocuk</label>
+          <select id="children" class="form-select">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-4 fade-in-up">
+          <button class="btn btn-accent w-100">
+            <i class="bi bi-search"></i> Müsaitlik Sorgula
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ODALAR ===== -->
+<section class="page-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">{{ site.rooms_label | default('Konaklama') }}</p>
+      <h2>{{ site.rooms_title | default('Odalarımız & Suitlerimiz') }}</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="row g-4 stagger">
+      {% for oda in odalar | default([
+        {'slug': 'standart-oda', 'name': 'Standart Oda', 'category': 'Standart', 'image': '/static/photo/viona-hero.jpg', 'capacity': 2, 'size': '28 m²', 'price': 2500, 'description': 'Konforlu ve sade tasarımıyla huzurlu bir konaklama.'},
+        {'slug': 'deluxe-oda', 'name': 'Deluxe Oda', 'category': 'Deluxe', 'image': '/static/photo/viona-sunset-reception.jpg', 'capacity': 2, 'size': '35 m²', 'price': 4000, 'description': 'Geniş alan ve özel detaylarla ayrıcalıklı deneyim.'},
+        {'slug': 'suit-oda', 'name': 'Suit Oda', 'category': 'Suit', 'image': '/static/photo/about-lobby-1.jpg', 'capacity': 3, 'size': '52 m²', 'price': 6500, 'description': 'Jacuzzi ve özel teras ile lüks konaklama.'}
+      ]) %}
+      <div class="col-lg-4 col-md-6 fade-in-up">
+        <div class="card-room" onclick="window.location.href='/oda/{{ oda.slug }}'">
+          <div class="card-img-wrapper">
+            <img src="{{ oda.image }}" alt="{{ oda.name }}" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="room-category">{{ oda.category }}</p>
+            <h3 class="room-name">{{ oda.name }}</h3>
+            <div class="room-features">
+              <span><i class="bi bi-people"></i> {{ oda.capacity }} Kişi</span>
+              <span><i class="bi bi-arrows-fullscreen"></i> {{ oda.size }}</span>
+            </div>
+            <div class="room-price">
+              ₺{{ '{:,.0f}'.format(oda.price) }} <small>/ gece</small>
+            </div>
+            <a href="/oda/{{ oda.slug }}" class="btn btn-accent-outline w-100">Detay & Rezervasyon</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/odalar" class="btn btn-accent">Tüm Odaları Gör <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FELSEFE ALINTISI ===== -->
+<section class="page-section section-bg-surface">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <div class="about-image-grid">
+          <div class="about-img-main">
+            <img src="/static/photo/about-lobby-1.jpg" alt="Viona Lobi" loading="lazy">
+          </div>
+          <div class="about-img-secondary">
+            <img src="/static/photo/about-view-1.jpg" alt="Viona Manzara" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="about-content">
+          <p class="section-label">{{ site.philosophy_label | default('Felsefemiz') }}</p>
+          <h3>{{ site.philosophy_quote | default('Misafirperverlik bizim için bir sanattır.') }}</h3>
+          <p>{{ site.philosophy_text | default('Viona Hotel & Spa olarak, her misafirimizin kendini evinde hissetmesi için çalışıyoruz. Ege\'nin sıcaklığını, butik otel zarafetiyle birleştiriyor; doğayla iç içe, huzur dolu bir konaklama sunuyoruz. Güleryüzlü ekibimizle sizi ağırlamaktan mutluluk duyarız.') }}</p>
+          <a href="/felsefemiz" class="btn btn-accent-outline">Daha Fazlası <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== İLETİŞİM ÖZETİ ===== -->
+<section class="page-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Bize Ulaşın</p>
+      <h2>İletişim</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="row g-4 stagger">
+      <div class="col-md-4 fade-in-up">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto">
+            <i class="bi bi-geo-alt"></i>
+          </div>
+          <h4>Adres</h4>
+          <p>{{ site.address | default('Sahil Caddesi No:42<br>Ege Bölgesi, Türkiye') | safe }}</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto">
+            <i class="bi bi-telephone"></i>
+          </div>
+          <h4>Telefon</h4>
+          <p>
+            <a href="tel:{{ site.phone | default('+905551234567') }}">{{ site.phone | default('+90 555 123 45 67') }}</a><br>
+            <small class="text-muted">7/24 Rezervasyon</small>
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="contact-card text-center">
+          <div class="contact-icon mx-auto">
+            <i class="bi bi-envelope"></i>
+          </div>
+          <h4>E-Posta</h4>
+          <p>
+            <a href="mailto:{{ site.email | default('info@vionahotel.com') }}">{{ site.email | default('info@vionahotel.com') }}</a><br>
+            <small class="text-muted">En kısa sürede dönüş yapıyoruz</small>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

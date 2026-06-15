@@ -1,0 +1,145 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+
+{% set stats = stats | default({
+  'oda_sayisi': 3,
+  'toplam_rezervasyon': 42,
+  'bekleyen_rezervasyon': 5,
+  'yeni_mesaj': 2
+}) %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 style="font-family: var(--font-serif);">Dashboard</h2>
+    <p class="text-secondary mb-0">Hoş geldiniz, {{ admin_user | default('Admin') }}. İşte otelinizin özeti.</p>
+  </div>
+  <a href="/" class="btn btn-accent-outline btn-sm" target="_blank">
+    <i class="bi bi-eye"></i> Siteyi Gör
+  </a>
+</div>
+
+<!-- ===== İSTATİSTİK KARTLARI ===== -->
+<div class="row g-4 mb-5 stagger">
+  <div class="col-xl-3 col-md-6 fade-in-up">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-building"></i>
+      </div>
+      <div class="stat-value">{{ stats.oda_sayisi }}</div>
+      <div class="stat-label">Toplam Oda</div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6 fade-in-up">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-calendar-check"></i>
+      </div>
+      <div class="stat-value">{{ stats.toplam_rezervasyon }}</div>
+      <div class="stat-label">Toplam Rezervasyon</div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6 fade-in-up">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(255, 193, 7, 0.15); color: #b8860b;">
+        <i class="bi bi-hourglass-split"></i>
+      </div>
+      <div class="stat-value">{{ stats.bekleyen_rezervasyon }}</div>
+      <div class="stat-label">Bekleyen Rezervasyon</div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6 fade-in-up">
+    <div class="stat-card">
+      <div class="stat-icon" style="background: rgba(217, 131, 93, 0.18); color: var(--accent);">
+        <i class="bi bi-envelope"></i>
+      </div>
+      <div class="stat-value">{{ stats.yeni_mesaj }}</div>
+      <div class="stat-label">Yeni Mesaj</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HIZLI LİNKLER ===== -->
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="form-admin">
+      <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+        <i class="bi bi-clock-history text-accent me-2"></i> Son Rezervasyonlar
+      </h5>
+      {% if son_rezervasyonlar | default([]) %}
+      <div class="table-responsive">
+        <table class="table-admin table mb-0">
+          <thead>
+            <tr>
+              <th>Misafir</th>
+              <th>Oda</th>
+              <th>Tarih</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rez in son_rezervasyonlar[:5] %}
+            <tr>
+              <td><strong>{{ rez.guest_name }}</strong></td>
+              <td>{{ rez.room_name }}</td>
+              <td>{{ rez.checkin }} → {{ rez.checkout }}</td>
+              <td>
+                <span class="badge-status badge-{{ rez.status_class | default('onaylandi') }}">
+                  {{ rez.status | default('Onaylandı') }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-4 text-secondary">
+        <i class="bi bi-calendar-x" style="font-size: 2rem;"></i>
+        <p class="mt-2 mb-0">Henüz rezervasyon bulunmamaktadır.</p>
+      </div>
+      {% endif %}
+      <div class="mt-3 text-end">
+        <a href="/admin/rezervasyonlar" class="btn btn-accent-outline btn-sm">Tüm Rezervasyonlar <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="form-admin mb-4">
+      <h5 style="font-family: var(--font-serif); margin-bottom: 1.5rem;">
+        <i class="bi bi-lightning-charge text-accent me-2"></i> Hızlı İşlemler
+      </h5>
+      <div class="d-grid gap-2">
+        <a href="/admin/odalar/ekle" class="btn btn-accent">
+          <i class="bi bi-plus-circle"></i> Yeni Oda Ekle
+        </a>
+        <a href="/admin/odalar" class="btn btn-accent-outline">
+          <i class="bi bi-pencil-square"></i> Odaları Düzenle
+        </a>
+        <a href="/admin/mesajlar" class="btn btn-accent-outline">
+          <i class="bi bi-envelope"></i> Mesajları Görüntüle
+          {% if stats.yeni_mesaj > 0 %}
+          <span class="badge rounded-pill" style="background: var(--accent);">{{ stats.yeni_mesaj }} yeni</span>
+          {% endif %}
+        </a>
+        <a href="/admin/ayarlar" class="btn btn-accent-outline">
+          <i class="bi bi-gear"></i> Site Ayarları
+        </a>
+      </div>
+    </div>
+
+    <div class="form-admin">
+      <h5 style="font-family: var(--font-serif); margin-bottom: 1rem;">
+        <i class="bi bi-info-circle text-accent me-2"></i> Sistem Bilgisi
+      </h5>
+      <ul class="list-unstyled mb-0 small text-secondary">
+        <li class="mb-2"><strong>Sürüm:</strong> v1.0.0</li>
+        <li class="mb-2"><strong>Son Giriş:</strong> {{ last_login | default('Bugün') }}</li>
+        <li class="mb-2"><strong>Dil:</strong> Türkçe (TR)</li>
+        <li><strong>Tema:</strong> Bej / Terracotta</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

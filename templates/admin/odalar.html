@@ -1,0 +1,86 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 style="font-family: var(--font-serif);">Odalar</h2>
+    <p class="text-secondary mb-0">Tüm odaları yönetin, ekleyin, düzenleyin veya silin.</p>
+  </div>
+  <a href="/admin/odalar/ekle" class="btn btn-accent">
+    <i class="bi bi-plus-circle"></i> Yeni Oda Ekle
+  </a>
+</div>
+
+{% if success %}
+<div class="alert alert-success d-flex align-items-center gap-2 alert-dismissible fade show" role="alert">
+  <i class="bi bi-check-circle"></i> {{ success }}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+</div>
+{% endif %}
+
+<div class="form-admin">
+  {% if odalar | default([]) %}
+  <div class="table-responsive">
+    <table class="table-admin table mb-0">
+      <thead>
+        <tr>
+          <th style="width: 80px;">Görsel</th>
+          <th>Oda Adı</th>
+          <th>Kategori</th>
+          <th>Kapasite</th>
+          <th>Fiyat</th>
+          <th>Durum</th>
+          <th style="width: 180px;">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for oda in odalar %}
+        <tr>
+          <td>
+            <img src="{{ oda.image | default('/static/photo/viona-hero.jpg') }}" alt="{{ oda.name }}"
+                 style="width: 60px; height: 45px; object-fit: cover; border-radius: var(--radius-sm);">
+          </td>
+          <td><strong>{{ oda.name }}</strong></td>
+          <td><span class="amenity-badge">{{ oda.category }}</span></td>
+          <td>{{ oda.capacity }} Kişi</td>
+          <td>₺{{ '{:,.0f}'.format(oda.price) if oda.price else '—' }}</td>
+          <td>
+            {% if oda.active | default(true) %}
+            <span class="badge-status badge-onaylandi">Aktif</span>
+            {% else %}
+            <span class="badge-status badge-iptal">Pasif</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex gap-1">
+              <a href="/oda/{{ oda.slug }}" class="btn btn-sm btn-outline-secondary" target="_blank" title="Görüntüle">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a href="/admin/odalar/duzenle/{{ oda.id }}" class="btn btn-sm btn-accent-outline" title="Düzenle">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <button class="btn btn-sm btn-outline-danger btn-delete-confirm"
+                      data-confirm="&quot;{{ oda.name }}&quot; odasını silmek istediğinize emin misiniz?"
+                      title="Sil">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-building" style="font-size: 4rem; color: var(--detail);"></i>
+    <h4 class="mt-3">Henüz oda eklenmemiş</h4>
+    <p class="text-secondary mb-3">İlk odanızı ekleyerek başlayın.</p>
+    <a href="/admin/odalar/ekle" class="btn btn-accent">
+      <i class="bi bi-plus-circle"></i> Yeni Oda Ekle
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
