@@ -219,6 +219,8 @@ def init_db():
         ("whatsapp_number",   "905323612660"),
         ("instagram_url",     "https://instagram.com/vionahotel"),
         ("facebook_url",      ""),
+        ("twitter_url",       ""),
+        ("maps_embed",        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3125.5!2d26.8!3d38.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDI1JzEyLjAiTiAyNsKwNDgnMDAuMCJF!5e0!3m2!1str!2str!4v1"),
         ("checkin_time",      "14:00"),
         ("checkout_time",     "12:00"),
         ("currency",          "₺"),
@@ -376,6 +378,45 @@ def inject_site():
     for row in db.execute("SELECT key, value_tr, value_en, value_de FROM contents").fetchall():
         col = f"value_{lang}"
         attrs[row["key"]] = row[col] if col in row.keys() else row["value_tr"]
+
+    # ---- ALIAS MAP: template değişkenleri → DB anahtarları ----
+    ALIASES = {
+        "hotel_name": "site_title",
+        "phone": "contact_phone",
+        "email": "contact_email",
+        "address": "contact_address",
+        "whatsapp": "whatsapp_number",
+        "instagram": "instagram_url",
+        "facebook": "facebook_url",
+        "twitter": "twitter_url",
+        "tagline": "hero_tag",
+        "philosophy_text": "about_philosophy",
+        "philosophy_quote": "about_text",
+        "philosophy_label": "about_title",
+        "footer_about": "about_text",
+        "og_title": "site_title",
+        "meta_description": "site_description",
+        "hero_title_2": "hero_title",
+        "hero_subtitle_2": "hero_subtitle",
+        "all_rooms_title": "hero_title",
+        "all_rooms_desc": "hero_subtitle",
+        "rooms_title": "hero_title",
+        "rooms_label": "hero_tag",
+    }
+
+    for alias, source_key in ALIASES.items():
+        if alias not in attrs:
+            # Try settings first, then contents
+            row = db.execute("SELECT value FROM settings WHERE key = ?", (source_key,)).fetchone()
+            if row:
+                attrs[alias] = row["value"]
+            else:
+                row = db.execute(
+                    "SELECT value_tr, value_en, value_de FROM contents WHERE key = ?", (source_key,)
+                ).fetchone()
+                if row:
+                    col = f"value_{lang}"
+                    attrs[alias] = row[col] if col in row.keys() else row["value_tr"]
 
     class DynamicSite:
         def __getattr__(self_ignored, name):
