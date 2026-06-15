@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VIONA HOTEL & SPA — CMS Tasarım Sistemi
+   VIONA HOTEL — CMS Tasarım Sistemi
    Bootstrap 5 + Özel Katman | Bej / Terracotta Butik Otel Teması
    ========================================================================== */
 
@@ -110,6 +110,26 @@ img {
 
 .navbar-viona .navbar-brand span {
   color: var(--accent);
+}
+
+.navbar-logo {
+  height: 40px;
+  width: auto;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.navbar-brand-text {
+  vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+  .navbar-logo {
+    height: 32px;
+  }
+  .navbar-viona .navbar-brand {
+    font-size: 1.2rem;
+  }
 }
 
 .navbar-viona .nav-link {

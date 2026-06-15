@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ site.hotel_name | default('Viona Hotel & Spa') }} — Ana Sayfa{% endblock %}
+{% block title %}{{ site.hotel_name | default('Viona Hotel') }} — Ana Sayfa{% endblock %}
 
 {% block content %}
 
@@ -8,7 +8,7 @@
   <div class="hero-slide active" style="background-image: url('/static/photo/viona-hero.jpg');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <h1 class="fade-in-up">{{ site.hero_title | default('Viona Hotel & Spa') }}</h1>
+      <h1 class="fade-in-up">{{ site.hero_title | default('Viona Hotel') }}</h1>
       <p class="hero-subtitle fade-in-up">{{ site.hero_subtitle | default('Ege\'nin Kalbinde Huzur') }}</p>
       <a href="/odalar" class="btn btn-white fade-in-up">Odaları Keşfedin</a>
     </div>
@@ -128,7 +128,7 @@
         <div class="about-content">
           <p class="section-label">{{ site.philosophy_label | default('Felsefemiz') }}</p>
           <h3>{{ site.philosophy_quote | default('Misafirperverlik bizim için bir sanattır.') }}</h3>
-          <p>{{ site.philosophy_text | default('Viona Hotel & Spa olarak, her misafirimizin kendini evinde hissetmesi için çalışıyoruz. Ege\'nin sıcaklığını, butik otel zarafetiyle birleştiriyor; doğayla iç içe, huzur dolu bir konaklama sunuyoruz. Güleryüzlü ekibimizle sizi ağırlamaktan mutluluk duyarız.') }}</p>
+          <p>{{ site.philosophy_text | default('Viona Hotel olarak, her misafirimizin kendini evinde hissetmesi için çalışıyoruz. Ege\'nin sıcaklığını, butik otel zarafetiyle birleştiriyor; doğayla iç içe, huzur dolu bir konaklama sunuyoruz. Güleryüzlü ekibimizle sizi ağırlamaktan mutluluk duyarız.') }}</p>
           <a href="/felsefemiz" class="btn btn-accent-outline">Daha Fazlası <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>

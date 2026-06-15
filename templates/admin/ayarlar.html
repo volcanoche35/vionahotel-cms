@@ -26,7 +26,7 @@
       <div class="col-md-6">
         <label for="site-hotel-name" class="form-label">Otel Adı</label>
         <input type="text" id="site-hotel-name" name="hotel_name" class="form-control"
-               value="{{ site.hotel_name | default('Viona Hotel & Spa') }}" required>
+               value="{{ site.hotel_name | default('Viona Hotel') }}" required>
       </div>
       <div class="col-md-6">
         <label for="site-tagline" class="form-label">Slogan</label>
@@ -102,7 +102,7 @@
       <div class="col-md-6">
         <label for="site-hero-title" class="form-label">Hero Başlık (1. Slide)</label>
         <input type="text" id="site-hero-title" name="hero_title" class="form-control"
-               value="{{ site.hero_title | default('Viona Hotel & Spa') }}">
+               value="{{ site.hero_title | default('Viona Hotel') }}">
       </div>
       <div class="col-md-6">
         <label for="site-hero-subtitle" class="form-label">Hero Alt Başlık (1. Slide)</label>
@@ -135,7 +135,7 @@
       </div>
       <div class="col-12">
         <label for="site-philosophy-text" class="form-label">Felsefe Metni 1</label>
-        <textarea id="site-philosophy-text" name="philosophy_text" class="form-control" rows="3">{{ site.philosophy_text | default('Viona Hotel & Spa, Ege\'nin büyüleyici atmosferinde...') }}</textarea>
+        <textarea id="site-philosophy-text" name="philosophy_text" class="form-control" rows="3">{{ site.philosophy_text | default('Viona Hotel, Ege\'nin büyüleyici atmosferinde...') }}</textarea>
       </div>
       <div class="col-12">
         <label for="site-philosophy-text-2" class="form-label">Felsefe Metni 2</label>
@@ -157,12 +157,12 @@
       <div class="col-12">
         <label for="site-meta-desc" class="form-label">Meta Açıklama</label>
         <textarea id="site-meta-desc" name="meta_description" class="form-control" rows="2"
-                  placeholder="160 karakter önerilir">{{ site.meta_description | default('Viona Hotel & Spa — Ege\'nin kalbinde butik konaklama deneyimi.') }}</textarea>
+                  placeholder="160 karakter önerilir">{{ site.meta_description | default('Viona Hotel — Ege\'nin kalbinde butik konaklama deneyimi.') }}</textarea>
       </div>
       <div class="col-md-6">
         <label for="site-og-title" class="form-label">OG Başlık</label>
         <input type="text" id="site-og-title" name="og_title" class="form-control"
-               value="{{ site.og_title | default('Viona Hotel & Spa') }}">
+               value="{{ site.og_title | default('Viona Hotel') }}">
       </div>
       <div class="col-md-6">
         <label for="site-google-maps" class="form-label">Google Maps Embed URL</label>

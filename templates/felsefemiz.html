@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Felsefemiz — {{ site.hotel_name | default('Viona Hotel & Spa') }}{% endblock %}
+{% block title %}Felsefemiz — {{ site.hotel_name | default('Viona Hotel') }}{% endblock %}
 
 {% block content %}
 
@@ -33,7 +33,7 @@
           {{ site.philosophy_quote | default('Misafirperverlik bizim için bir sanattır.') }}
         </h3>
         <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem;">
-          {{ site.philosophy_text | default('Viona Hotel & Spa, Ege\'nin büyüleyici atmosferinde, sıcak ve samimi bir butik otel deneyimi sunmak için kuruldu. Her detayın özenle düşünüldüğü mekanlarımızda misafirlerimizin kendilerini evlerinde hissetmelerini amaçlıyoruz.') }}
+          {{ site.philosophy_text | default('Viona Hotel, Ege\'nin büyüleyici atmosferinde, sıcak ve samimi bir butik otel deneyimi sunmak için kuruldu. Her detayın özenle düşünüldüğü mekanlarımızda misafirlerimizin kendilerini evlerinde hissetmelerini amaçlıyoruz.') }}
         </p>
         <p style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.9; margin-bottom: 1.5rem;">
           {{ site.philosophy_text_2 | default('Doğayla uyumlu mimarimiz, yerel malzemelerle dekore edilmiş odalarımız ve güleryüzlü ekibimizle, unutulmaz anılar biriktirmeniz için buradayız. Sürdürülebilir turizm anlayışıyla çevreye saygılı, yerel kültürü yaşatan bir konaklama sunuyoruz.') }}

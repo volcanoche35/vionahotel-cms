@@ -1,5 +1,5 @@
 /* ==========================================================================
-   VIONA HOTEL & SPA — CMS JavaScript
+   VIONA HOTEL — CMS JavaScript
    Hero Slider, Mobil Menü, Form Validasyonu, WhatsApp Pulse, Admin
    ========================================================================== */
 
